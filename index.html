@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Pass — QoreChain Developer Fest</title>
+    <meta
+      name="description"
+      content="Send one hybrid-signed (secp256k1 + ML-DSA-87) transaction on the QoreChain Diana testnet via the QoreX wallet. Quantum Pass level, Build Before Q-Day."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <p class="eyebrow">QoreChain Developer Fest · Build Before Q-Day · Quantum Pass</p>
+        <h1>Quantum Pass</h1>
+        <p class="lede">
+          One hybrid-signed transaction on the
+          <strong>QoreChain Diana testnet</strong> — classical secp256k1
+          <em>plus</em> post-quantum ML-DSA-87 (FIPS 204), signed in your
+          <strong>QoreX</strong> wallet. The page never holds any key: QoreX
+          adds the ML-DSA-87 layer and broadcasts.
+        </p>
+        <p class="net">
+          Network <code>qorechain-diana</code> · EVM chain ID <code>9800</code> ·
+          REST <code>https://api-testnet.qore.host</code>
+        </p>
+      </header>
+
+      <section class="card" id="step-detect">
+        <h2>1 · Detect QoreX</h2>
+        <p id="detect-status" class="status">Checking for <code>window.qorex</code>…</p>
+        <div class="row" id="no-wallet-help" hidden>
+          <p>
+            QoreX is not on this page. Open this app inside the QoreX app's
+            dApp browser, or install the QoreX extension on desktop.
+          </p>
+          <p>
+            <a id="open-in-qorex" href="#">Open this page in QoreX</a> ·
+            <a href="https://play.google.com/store/apps/details?id=network.qore.qorex" target="_blank" rel="noreferrer">QoreX on Google Play</a> ·
+            <a href="https://docs.qorechain.io/getting-started/wallet-setup/" target="_blank" rel="noreferrer">Wallet setup guide</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="card" id="step-connect">
+        <h2>2 · Connect</h2>
+        <p class="hint">
+          Connects to the Diana testnet only. Make sure QoreX itself is
+          switched to testnet (<em>Settings → Use testnet → qorechain-diana</em>) —
+          a page cannot switch the network for you.
+        </p>
+        <button id="btn-connect" disabled>Connect QoreX</button>
+        <p id="address" class="status"></p>
+        <p id="evm-address" class="status"></p>
+      </section>
+
+      <section class="card" id="step-balance">
+        <h2>3 · Balance &amp; post-quantum key</h2>
+        <p id="balance" class="status">Connect first.</p>
+        <p id="pqc-status" class="status"></p>
+        <p class="hint">
+          Need test QOR? Claim the faucet (100 QOR + 1000 fUSD + 0.5 fETH +
+          0.02 fBTC per claim, 24 h cooldown):
+          <a href="https://dashboard.qorechain.io/faucet" target="_blank" rel="noreferrer">dashboard.qorechain.io/faucet</a>
+        </p>
+      </section>
+
+      <section class="card" id="step-send">
+        <h2>4 · Send the hybrid-signed transaction</h2>
+        <p class="hint">
+          Sends <strong>0.01 QOR</strong> from your address back to itself
+          (<code>MsgSend</code>, memo
+          <code>Quantum Pass — GEMMA WORKS</code>, gas limit 300,000). QoreX
+          shows the decoded message and fee, adds the ML-DSA-87 layer, and
+          broadcasts. Approve it in QoreX.
+          <span id="send-params"></span>
+        </p>
+        <button id="btn-send" disabled>Send 0.01 QOR (hybrid-signed)</button>
+        <p id="send-status" class="status"></p>
+      </section>
+
+      <section class="card" id="step-verify">
+        <h2>5 · Read it back</h2>
+        <p id="tx-result" class="status">No transaction yet.</p>
+        <div id="tx-details" hidden>
+          <dl>
+            <dt>Tx hash</dt>
+            <dd><code id="tx-hash"></code></dd>
+            <dt>Height</dt>
+            <dd id="tx-height">—</dd>
+            <dt>Chain code</dt>
+            <dd id="tx-code">—</dd>
+            <dt>Gas used / wanted</dt>
+            <dd id="tx-gas">—</dd>
+            <dt>Fee paid</dt>
+            <dd id="tx-fee">—</dd>
+            <dt>Hybrid shield (wallet report)</dt>
+            <dd id="tx-shield">—</dd>
+            <dt>On-chain extension options</dt>
+            <dd><code id="tx-extensions">—</code></dd>
+          </dl>
+          <p>
+            <a id="tx-explorer" href="#" target="_blank" rel="noreferrer">View on QoreChain Explorer (toggle to Testnet)</a> ·
+            <a id="tx-rest" href="#" target="_blank" rel="noreferrer">Raw transaction (testnet REST)</a>
+          </p>
+          <p id="verify-note" class="status"></p>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Built by <strong>GEMMA WORKS</strong> for the QoreChain Developer
+          Fest (Quantum Pass). Source:
+          <a href="https://github.com/Gemmahadi/qorechain-quantum-pass" target="_blank" rel="noreferrer">github.com/Gemmahadi/qorechain-quantum-pass</a>
+          · MIT. Docs:
+          <a href="https://docs.qorechain.io/qorex/dapp-integration/" target="_blank" rel="noreferrer">Integrate a dApp with QoreX</a>.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
